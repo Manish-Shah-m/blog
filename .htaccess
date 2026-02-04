@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# If file or folder exists, load it
+RewriteRule ^login/?$ pages/auth/login.php [L]
+RewriteRule ^admin-login/?$ pages/auth/login.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Send everything to index.php
+RewriteRule ^ index.php [L]
